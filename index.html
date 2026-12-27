@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Kỹ Năng Tin Học — Hancom Office 2010 (39 Câu)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --navy: #0f2447;
+      --navy-light: #1a3668;
+      --cobalt: #2563eb;
+      --teal: #0f766e;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f3f6fb;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .kr-text {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      word-break: keep-all;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-4px); }
+      40%, 80% { transform: translateX(4px); }
+    }
+
+    .animate-in {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+
+    .animate-shake {
+      animation: shake 0.32s ease-in-out;
+    }
+
+    .option-card {
+      transition: all 0.16s ease;
+    }
+
+    .option-card:not(:disabled):hover {
+      border-color: #3b82f6;
+      background-color: #f8fbff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px -2px rgba(37, 99, 235, 0.12);
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div id="app" class="flex-1 flex flex-col"></div>
+
+  <!-- Toast container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE VERIFIED DATASET (39 QUESTIONS FROM PPTX)
+    // =========================================================================
+    const QUESTIONS = [
+      // ---------------- BỘ 1: 객관식 (20 câu) ----------------
+      {
+        id: 'b1_mc_01', set: 1, type: 'mc', sectionLabel: '객관식', numLabel: '01 / 20',
+        question: '보고서의 제목을 항상 페이지 위쪽에 표시하고 싶습니다. 어떤 기능을 사용합니까?',
+        options: [
+          { key: 'A', text: '책갈피' },
+          { key: 'B', text: '머리말' },
+          { key: 'C', text: '미주' },
+          { key: 'D', text: '꼬리말' }
+        ],
+        answer: 'B',
+        explanation: '머리말: đầu trang, dùng cho nội dung lặp ở phần trên.'
+      },
+      {
+        id: 'b1_mc_02', set: 1, type: 'mc', sectionLabel: '객관식', numLabel: '02 / 20',
+        question: '본문의 여러 제목을 같은 글꼴과 크기로 통일하려면 어떤 기능이 가장 편리합니까?',
+        options: [
+          { key: 'A', text: '문자표' },
+          { key: 'B', text: '쪽 번호 매기기' },
+          { key: 'C', text: '한자 변환' },
+          { key: 'D', text: '스타일' }
+        ],
+        answer: 'D',
+        explanation: '스타일 giúp áp dụng đồng nhất định dạng.'
+      },
+      {
+        id: 'b1_mc_03', set: 1, type: 'mc', sectionLabel: '객관식', numLabel: '03 / 20',
+        question: 'A4 용지의 위쪽 여백과 아래쪽 여백을 조절할 때 사용하는 기능은 무엇입니까?',
+        options: [
+          { key: 'A', text: '편집 용지' },
+          { key: 'B', text: '글자 모양' },
+          { key: 'C', text: '셀 속성' },
+          { key: 'D', text: '보기 설정' }
+        ],
+        answer: 'A',
+        explanation: '편집 용지 dùng để thiết lập khổ giấy, lề và hướng giấy.'
+      },
+      {
+        id: 'b1_mc_04', set: 1, type: 'mc', sectionLabel: '객관식', numLabel: '04 / 20',
+        question: '두 개의 셀을 하나의 셀로 바꾸려면 어떤 기능을 사용합니까?',
+        options: [
+          { key: 'A', text: '셀 나누기' },
+          { key: 'B', text: '표 삭제' },
+          { key: 'C', text: '셀 병합' },
+          { key: 'D', text: '쪽 나누기' }
+        ],
+        answer: 'C',
+        explanation: '셀 병합 là gộp ô.'
+      },
+      {
+        id: 'b1_mc_05', set: 1, type: 'mc', sectionLabel: '객관식', numLabel: '05 / 20',
+        question: '문단의 모든 줄을 왼쪽과 오른쪽 기준에 맞추고 싶습니다. 어떤 정렬입니까?',
+        options: [
+          { key: 'A', text: '왼쪽 정렬' },
+          { key: 'B', text: '양쪽 정렬' },
+          { key: 'C', text: '중앙 정렬' },
+          { key: 'D', text: '오른쪽 정렬' }
+        ],
+        answer: 'B',
+        explanation: '양쪽 정렬: căn đều hai lề.'
+      },
+      {
+        id: 'b1_mc_06', set: 1, type: 'mc', sectionLabel: '객관식', numLabel: '06 / 20',
+        question: '글자 크기를 12에서 16으로 바꾸려고 합니다. 일반적으로 어떤 단위입니까?',
+        options: [
+          { key: 'A', text: 'pt' },
+          { key: 'B', text: 'cm' },
+          { key: 'C', text: 'kg' },
+          { key: 'D', text: 'mm' }
+        ],
+        answer: 'A',
+        explanation: 'Cỡ chữ thường tính bằng point (pt).'
+      },
+      {
+        id: 'b1_mc_07', set: 1, type: 'mc', sectionLabel: '객관식', numLabel: '07 / 20',
+        question: '인터넷 주소를 클릭하면 해당 웹페이지가 열리도록 만들고 싶습니다. 무엇을 삽입합니까?',
+        options: [
+          { key: 'A', text: '차트' },
+          { key: 'B', text: '각주' },
+          { key: 'C', text: '문자표' },
+          { key: 'D', text: '하이퍼링크' }
+        ],
+        answer: 'D',
+        explanation: '하이퍼링크 tạo liên kết đến trang web/tài liệu/vị trí.'
+      },
+      {
+        id: 'b1_mc_08', set: 1, type: 'mc', sectionLabel: '객관식', numLabel: '08 / 20',
+        question: '설명문을 해당 페이지의 아래쪽에 넣고 싶을 때 알맞은 기능은 무엇입니까?',
+        options: [
+          { key: 'A', text: '미주' },
+          { key: 'B', text: '글상자' },
+          { key: 'C', text: '각주' },
+          { key: 'D', text: '머리말' }
+        ],
+        answer: 'C',
+        explanation: '각주: chú thích cuối trang.'
+      },
+      {
+        id: 'b1_mc_09', set: 1, type: 'mc', sectionLabel: '객관식', numLabel: '09 / 20',
+        question: '다음 중 문서를 저장하는 단축키로 알맞은 것은 무엇입니까?',
+        options: [
+          { key: 'A', text: 'Ctrl + S' },
+          { key: 'B', text: 'Ctrl + P' },
+          { key: 'C', text: 'Ctrl + F' },
+          { key: 'D', text: 'Ctrl + A' }
+        ],
+        answer: 'A',
+        explanation: 'Ctrl+S lưu tài liệu.'
+      },
+      {
+        id: 'b1_mc_10', set: 1, type: 'mc', sectionLabel: '객관식', numLabel: '10 / 20',
+        question: '표의 수치 변화를 시각적으로 나타내는 데 가장 알맞은 개체는 무엇입니까?',
+        options: [
+          { key: 'A', text: '책갈피' },
+          { key: 'B', text: '차트' },
+          { key: 'C', text: '글상자' },
+          { key: 'D', text: '머리말' }
+        ],
+        answer: 'B',
+        explanation: '차트 biểu diễn dữ liệu bằng biểu đồ.'
+      },
+      {
+        id: 'b1_mc_11', set: 1, type: 'mc', sectionLabel: '객관식', numLabel: '11 / 20',
+        question: '가로로 긴 표를 한 쪽에 배치하기 위해 용지 방향을 바꾸려고 합니다. 어떤 방향이 알맞습니까?',
+        options: [
+          { key: 'A', text: '세로' },
+          { key: 'B', text: '중앙' },
+          { key: 'C', text: '가로' },
+          { key: 'D', text: '오른쪽' }
+        ],
+        answer: 'C',
+        explanation: '가로 là hướng ngang.'
+      },
+      {
+        id: 'b1_mc_12', set: 1, type: 'mc', sectionLabel: '객관식', numLabel: '12 / 20',
+        question: '문서 안의 특정 제목으로 쉽게 이동하려고 합니다. 먼저 그 위치를 표시하는 기능은 무엇입니까?',
+        options: [
+          { key: 'A', text: '각주' },
+          { key: 'B', text: '글머리표' },
+          { key: 'C', text: '그림 효과' },
+          { key: 'D', text: '책갈피' }
+        ],
+        answer: 'D',
+        explanation: '책갈피 đánh dấu vị trí trong văn bản.'
+      },
+      {
+        id: 'b1_mc_13', set: 1, type: 'mc', sectionLabel: '객관식', numLabel: '13 / 20',
+        question: '문단 첫 글자를 다른 글자보다 크게 꾸미고 싶습니다. 어떤 기능을 사용합니까?',
+        options: [
+          { key: 'A', text: '문단 번호' },
+          { key: 'B', text: '문단 첫 글자 장식' },
+          { key: 'C', text: '글자 찾기' },
+          { key: 'D', text: '줄 간격' }
+        ],
+        answer: 'B',
+        explanation: 'Drop cap: trang trí chữ cái đầu đoạn.'
+      },
+      {
+        id: 'b1_mc_14', set: 1, type: 'mc', sectionLabel: '객관식', numLabel: '14 / 20',
+        question: '다음 중 그림과 본문이 서로 배치되는 방식을 나타내는 것은 무엇입니까?',
+        options: [
+          { key: 'A', text: '세로 용지' },
+          { key: 'B', text: '쪽 번호' },
+          { key: 'C', text: '글 뒤로' },
+          { key: 'D', text: '글자 색' }
+        ],
+        answer: 'C',
+        explanation: '글 뒤로 là một cách bố trí ảnh phía sau chữ.'
+      },
+      {
+        id: 'b1_mc_15', set: 1, type: 'mc', sectionLabel: '객관식', numLabel: '15 / 20',
+        question: '문서의 각 페이지를 쉽게 구별하도록 연속 번호를 표시하려면 무엇을 사용합니까?',
+        options: [
+          { key: 'A', text: '쪽 번호 매기기' },
+          { key: 'B', text: '쪽 테두리/배경' },
+          { key: 'C', text: '용지 방향' },
+          { key: 'D', text: '글꼴 변경' }
+        ],
+        answer: 'A',
+        explanation: '쪽 번호 매기기: đánh số trang.'
+      },
+      {
+        id: 'b1_mc_16', set: 1, type: 'mc', sectionLabel: '객관식', numLabel: '16 / 20',
+        question: '글자의 종류(예: 바탕, 돋움)를 변경하려면 어떤 기능을 사용합니까?',
+        options: [
+          { key: 'A', text: '문단 모양' },
+          { key: 'B', text: '그림 속성' },
+          { key: 'C', text: '셀 속성' },
+          { key: 'D', text: '글자 모양' }
+        ],
+        answer: 'D',
+        explanation: '글자 모양: kiểu chữ, cỡ chữ và thuộc tính ký tự.'
+      },
+      {
+        id: 'b1_mc_17', set: 1, type: 'mc', sectionLabel: '객관식', numLabel: '17 / 20',
+        question: '문단의 줄 사이에 더 넓은 공간을 만들려면 무엇을 조절합니까?',
+        options: [
+          { key: 'A', text: '글자 색' },
+          { key: 'B', text: '용지 방향' },
+          { key: 'C', text: '줄 간격' },
+          { key: 'D', text: '쪽 번호' }
+        ],
+        answer: 'C',
+        explanation: '줄 간격: giãn dòng.'
+      },
+      {
+        id: 'b1_mc_18', set: 1, type: 'mc', sectionLabel: '객관식', numLabel: '18 / 20',
+        question: '문서에서 자주 쓰는 기호(★, ※ 등)를 넣으려면 어떤 기능이 편리합니까?',
+        options: [
+          { key: 'A', text: '문자표' },
+          { key: 'B', text: '차트' },
+          { key: 'C', text: '표 만들기' },
+          { key: 'D', text: '문단 첫 글자 장식' }
+        ],
+        answer: 'A',
+        explanation: '문자표 dùng để chèn ký tự đặc biệt.'
+      },
+      {
+        id: 'b1_mc_19', set: 1, type: 'mc', sectionLabel: '객관식', numLabel: '19 / 20',
+        question: '문서를 프린터로 출력하기 직전에 실행하는 기능은 무엇입니까?',
+        options: [
+          { key: 'A', text: '저장' },
+          { key: 'B', text: '책갈피' },
+          { key: 'C', text: '글자 복사' },
+          { key: 'D', text: '인쇄' }
+        ],
+        answer: 'D',
+        explanation: '인쇄: in tài liệu.'
+      },
+      {
+        id: 'b1_mc_20', set: 1, type: 'mc', sectionLabel: '객관식', numLabel: '20 / 20',
+        question: '텍스트를 사각형 안에 넣고 독립적으로 배치하려면 어떤 개체를 사용하는 것이 좋습니까?',
+        options: [
+          { key: 'A', text: '미주' },
+          { key: 'B', text: '글상자' },
+          { key: 'C', text: '쪽 번호' },
+          { key: 'D', text: '문자표' }
+        ],
+        answer: 'B',
+        explanation: '글상자: hộp văn bản.'
+      },
+
+      // ---------------- BỘ 1: O / X (5 câu) ----------------
+      {
+        id: 'b1_ox_01', set: 1, type: 'ox', sectionLabel: 'O / X', numLabel: '01 / 05',
+        question: '문서의 표에는 글자와 숫자를 입력할 수 있다.',
+        options: [
+          { key: 'O', text: '맞다' },
+          { key: 'X', text: '틀리다' }
+        ],
+        answer: 'O',
+        explanation: 'Có thể nhập chữ và số vào bảng.'
+      },
+      {
+        id: 'b1_ox_02', set: 1, type: 'ox', sectionLabel: 'O / X', numLabel: '02 / 05',
+        question: '꼬리말은 반드시 문서의 맨 위에 표시된다.',
+        options: [
+          { key: 'O', text: '맞다' },
+          { key: 'X', text: '틀리다' }
+        ],
+        answer: 'X',
+        explanation: '꼬리말은 페이지 아래쪽에 표시된다. (Chân trang hiển thị ở phía dưới trang.)'
+      },
+      {
+        id: 'b1_ox_03', set: 1, type: 'ox', sectionLabel: 'O / X', numLabel: '03 / 05',
+        question: '스타일을 수정하면 같은 스타일이 적용된 문단의 서식을 통일하는 데 도움이 된다.',
+        options: [
+          { key: 'O', text: '맞다' },
+          { key: 'X', text: '틀리다' }
+        ],
+        answer: 'O',
+        explanation: 'Style giúp thống nhất định dạng các đoạn.'
+      },
+      {
+        id: 'b1_ox_04', set: 1, type: 'ox', sectionLabel: 'O / X', numLabel: '04 / 05',
+        question: 'Ctrl + P는 문서에서 단어를 찾는 단축키이다.',
+        options: [
+          { key: 'O', text: '맞다' },
+          { key: 'X', text: '틀리다' }
+        ],
+        answer: 'X',
+        explanation: 'Ctrl+P는 인쇄, Ctrl+F는 찾기이다. (Ctrl+P là in, Ctrl+F mới là tìm kiếm.)'
+      },
+      {
+        id: 'b1_ox_05', set: 1, type: 'ox', sectionLabel: 'O / X', numLabel: '05 / 05',
+        question: '그림의 본문과의 배치는 그림과 글의 상대적인 위치를 조절한다.',
+        options: [
+          { key: 'O', text: '맞다' },
+          { key: 'X', text: '틀리다' }
+        ],
+        answer: 'O',
+        explanation: 'Đúng, đây là chức năng bố trí ảnh với văn bản.'
+      },
+
+      // ---------------- BỘ 1: 빈칸 채우기 (2 câu) ----------------
+      {
+        id: 'b1_fill_01', set: 1, type: 'fill', sectionLabel: '빈칸 채우기', numLabel: '01 / 02',
+        question: '페이지 위쪽에 반복해서 표시되는 내용은 (1) ____________이고, 아래쪽에 반복해서 표시되는 내용은 (2) ____________이다.',
+        blanks: [
+          { label: '(1)', answer: '머리말' },
+          { label: '(2)', answer: '꼬리말' }
+        ],
+        modelAnswer: '(1) 머리말, (2) 꼬리말',
+        explanation: '머리말 là đầu trang (phía trên), 꼬리말 là chân trang (phía dưới).'
+      },
+      {
+        id: 'b1_fill_02', set: 1, type: 'fill', sectionLabel: '빈칸 채우기', numLabel: '02 / 02',
+        question: '문서에서 특정 위치를 표시하는 기능은 (3) ____________이고, 표의 수치 자료를 시각적으로 나타내는 기능은 (4) ____________이다.',
+        blanks: [
+          { label: '(3)', answer: '책갈피' },
+          { label: '(4)', answer: '차트' }
+        ],
+        modelAnswer: '(3) 책갈피, (4) 차트',
+        explanation: '책갈피 đánh dấu vị trí cụ thể trong văn bản; 차트 biểu diễn trực quan dữ liệu số của bảng.'
+      },
+
+      // ---------------- BỘ 2: 객관식 (10 câu) ----------------
+      {
+        id: 'b2_mc_01', set: 2, type: 'mc', sectionLabel: '객관식', numLabel: '01 / 10',
+        question: '동아리 안내문에서 매 페이지 아래쪽에 동아리 이름을 표시하려고 합니다. 알맞은 기능은 무엇입니까?',
+        options: [
+          { key: 'A', text: '머리말' },
+          { key: 'B', text: '차트' },
+          { key: 'C', text: '꼬리말' },
+          { key: 'D', text: '문자표' }
+        ],
+        answer: 'C',
+        explanation: '꼬리말: chân trang.'
+      },
+      {
+        id: 'b2_mc_02', set: 2, type: 'mc', sectionLabel: '객관식', numLabel: '02 / 10',
+        question: '본문에 사진을 추가할 때 사용하는 기능으로 알맞은 것은 무엇입니까?',
+        options: [
+          { key: 'A', text: '입력 → 그림' },
+          { key: 'B', text: '서식 → 문단 모양' },
+          { key: 'C', text: '보기 → 눈금자' },
+          { key: 'D', text: '파일 → 저장' }
+        ],
+        answer: 'A',
+        explanation: '입력 → 그림: chèn hình ảnh.'
+      },
+      {
+        id: 'b2_mc_03', set: 2, type: 'mc', sectionLabel: '객관식', numLabel: '03 / 10',
+        question: '표에서 한 셀을 두 개의 셀로 나누려면 무엇을 사용합니까?',
+        options: [
+          { key: 'A', text: '셀 병합' },
+          { key: 'B', text: '쪽 나누기' },
+          { key: 'C', text: '글자 모양' },
+          { key: 'D', text: '셀 나누기' }
+        ],
+        answer: 'D',
+        explanation: '셀 나누기: tách ô.'
+      },
+      {
+        id: 'b2_mc_04', set: 2, type: 'mc', sectionLabel: '객관식', numLabel: '04 / 10',
+        question: '도형의 바깥 테두리를 파란색으로 바꾸고 싶습니다. 어떤 속성을 변경합니까?',
+        options: [
+          { key: 'A', text: '줄 간격' },
+          { key: 'B', text: '선 색' },
+          { key: 'C', text: '채우기 색' },
+          { key: 'D', text: '글꼴' }
+        ],
+        answer: 'B',
+        explanation: '선 색: màu đường viền.'
+      },
+      {
+        id: 'b2_mc_05', set: 2, type: 'mc', sectionLabel: '객관식', numLabel: '05 / 10',
+        question: '보고서 마지막 부분에 여러 설명을 모아 표시하고 싶습니다. 알맞은 기능은 무엇입니까?',
+        options: [
+          { key: 'A', text: '각주' },
+          { key: 'B', text: '머리말' },
+          { key: 'C', text: '미주' },
+          { key: 'D', text: '글상자' }
+        ],
+        answer: 'C',
+        explanation: '미주: chú thích cuối tài liệu (hoặc phần, tùy thiết lập).'
+      },
+      {
+        id: 'b2_mc_06', set: 2, type: 'mc', sectionLabel: '객관식', numLabel: '06 / 10',
+        question: '글을 입력할 때 문단의 첫 줄만 오른쪽으로 들어가도록 하려면 무엇을 설정합니까?',
+        options: [
+          { key: 'A', text: '왼쪽 정렬' },
+          { key: 'B', text: '첫 줄 들여쓰기' },
+          { key: 'C', text: '줄 나누기' },
+          { key: 'D', text: '글자 밑줄' }
+        ],
+        answer: 'B',
+        explanation: '첫 줄 들여쓰기: thụt dòng đầu.'
+      },
+      {
+        id: 'b2_mc_07', set: 2, type: 'mc', sectionLabel: '객관식', numLabel: '07 / 10',
+        question: '문서에서 특정 단어를 검색하려고 합니다. 알맞은 단축키는 무엇입니까?',
+        options: [
+          { key: 'A', text: 'Ctrl + F' },
+          { key: 'B', text: 'Ctrl + P' },
+          { key: 'C', text: 'Ctrl + S' },
+          { key: 'D', text: 'Ctrl + C' }
+        ],
+        answer: 'A',
+        explanation: 'Ctrl+F: tìm kiếm.'
+      },
+      {
+        id: 'b2_mc_08', set: 2, type: 'mc', sectionLabel: '객관식', numLabel: '08 / 10',
+        question: '그림이 글자 위에 겹쳐 보이도록 하려면 어떤 배치 방식이 알맞습니까?',
+        options: [
+          { key: 'A', text: '글 뒤로' },
+          { key: 'B', text: '세로 정렬' },
+          { key: 'C', text: '쪽 나누기' },
+          { key: 'D', text: '글 앞으로' }
+        ],
+        answer: 'D',
+        explanation: '글 앞으로: ảnh ở phía trước văn bản.'
+      },
+      {
+        id: 'b2_mc_09', set: 2, type: 'mc', sectionLabel: '객관식', numLabel: '09 / 10',
+        question: '한 문서에서 제목 스타일의 글꼴을 바꾸고 싶습니다. 무엇을 수정합니까?',
+        options: [
+          { key: 'A', text: '스타일 설정' },
+          { key: 'B', text: '차트 데이터' },
+          { key: 'C', text: '책갈피 이름' },
+          { key: 'D', text: '편집 용지' }
+        ],
+        answer: 'A',
+        explanation: '스타일 설정 dùng để chỉnh định dạng style.'
+      },
+      {
+        id: 'b2_mc_10', set: 2, type: 'mc', sectionLabel: '객관식', numLabel: '10 / 10',
+        question: '주간 판매량을 비교하기 위해 막대 모양으로 데이터를 표현하고 싶습니다. 알맞은 기능은 무엇입니까?',
+        options: [
+          { key: 'A', text: '하이퍼링크' },
+          { key: 'B', text: '각주' },
+          { key: 'C', text: '차트' },
+          { key: 'D', text: '글머리표' }
+        ],
+        answer: 'C',
+        explanation: '차트: biểu đồ.'
+      },
+
+      // ---------------- BỘ 2: 주관식 (2 câu) ----------------
+      {
+        id: 'b2_essay_01', set: 2, type: 'essay', sectionLabel: '주관식', numLabel: '01 / 02',
+        question: '한컴오피스에서 사용되는 차트 종류를 네 가지 쓰고, 그중 하나의 용도를 설명하세요.',
+        modelAnswer: '세로 막대형, 가로 막대형, 꺾은선형, 원형 차트. 예: 원형 차트는 전체에서 각 항목이 차지하는 비율을 나타낸다.',
+        rubric: '0,25 điểm: nêu bốn dạng biểu đồ. 0,25 điểm: nêu đúng công dụng của một dạng.'
+      },
+      {
+        id: 'b2_essay_02', set: 2, type: 'essay', sectionLabel: '주관식', numLabel: '02 / 02',
+        question: '각주와 미주의 차이를 설명하고, 각각 어떤 경우에 사용하면 좋은지 쓰세요.',
+        modelAnswer: '각주는 해당 페이지 아래쪽에 표시되어 용어 설명 등에 편리하다. 미주는 문서 또는 구역의 끝에 표시되어 여러 주석을 한곳에 정리할 때 편리하다.',
+        rubric: 'Mỗi khái niệm nêu đúng vị trí và tình huống phù hợp: 0,25 điểm.'
+      }
+    ];
+
+    const TYPE_NAMES = {
+      mc: 'Trắc nghiệm (객관식)',
+      ox: 'Đúng / Sai (O / X)',
+      fill: 'Điền khuyết (빈칸 채우기)',
+      essay: 'Tự luận (주관식)'
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE & STORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'hancom_2010_quiz_state_v1';
+
+    const state = {
+      view: 'home',            // 'home' | 'quiz' | 'result'
+      mode: 'practice',        // 'practice' | 'exam'
+      shuffle: false,
+      activeSet: null,         // 1 | 2 | 'all' | 'wrong'
+      sessionIds: [],          // ordered question ids in current session
+      currentIndex: 0,
+      examSubmitted: false,
+      showNavDrawer: false,
+      resultFilter: 'all',     // 'all' | 'wrong' | 'correct'
+      // Persistent answers keyed by question id:
+      // { selected: 'A'|'O'|..., blanks: ['', ''], essayText: '', revealed: bool, status: 'correct'|'wrong'|null }
+      answers: {}
+    };
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.answers === 'object') {
+            state.answers = parsed.answers;
+          }
+          if (parsed && (parsed.mode === 'practice' || parsed.mode === 'exam')) {
+            state.mode = parsed.mode;
+          }
+          if (parsed && typeof parsed.shuffle === 'boolean') {
+            state.shuffle = parsed.shuffle;
+          }
+        }
+      } catch (e) {
+        // Ignore storage errors in sandbox
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          answers: state.answers,
+          mode: state.mode,
+          shuffle: state.shuffle
+        }));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function getQuestionById(id) {
+      return QUESTIONS.find(q => q.id === id);
+    }
+
+    function getAnswerRecord(id) {
+      if (!state.answers[id]) {
+        const q = getQuestionById(id);
+        state.answers[id] = {
+          selected: null,
+          blanks: q && q.blanks ? q.blanks.map(() => '') : [],
+          essayText: '',
+          revealed: false,
+          status: null
+        };
+      }
+      return state.answers[id];
+    }
+
+    function normalizeKorean(str) {
+      return (str || '').replace(/\s+/g, '').trim().toLowerCase();
+    }
+
+    function getSetStats(setNum) {
+      const list = setNum === 'all' ? QUESTIONS : QUESTIONS.filter(q => q.set === setNum);
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+      list.forEach(q => {
+        const r = state.answers[q.id];
+        if (r && r.status) {
+          answered++;
+          if (r.status === 'correct') correct++;
+          else if (r.status === 'wrong') wrong++;
+        }
+      });
+      return { total: list.length, answered, correct, wrong };
+    }
+
+    function getWrongQuestionIds() {
+      return QUESTIONS.filter(q => state.answers[q.id] && state.answers[q.id].status === 'wrong').map(q => q.id);
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      const colors = {
+        info: 'bg-slate-800 text-white',
+        success: 'bg-emerald-600 text-white',
+        warning: 'bg-amber-600 text-white'
+      };
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium ${colors[type] || colors.info} animate-in`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2400);
+    }
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // =========================================================================
+    // 3. ACTIONS
+    // =========================================================================
+    function startSession(setChoice, resetAnswers = false) {
+      let ids = [];
+      if (setChoice === 1) ids = QUESTIONS.filter(q => q.set === 1).map(q => q.id);
+      else if (setChoice === 2) ids = QUESTIONS.filter(q => q.set === 2).map(q => q.id);
+      else if (setChoice === 'all') ids = QUESTIONS.map(q => q.id);
+      else if (setChoice === 'wrong') ids = getWrongQuestionIds();
+
+      if (ids.length === 0) {
+        showToast('Chưa có câu làm sai nào để ôn lại!', 'warning');
+        return;
+      }
+
+      if (resetAnswers) {
+        ids.forEach(id => { delete state.answers[id]; });
+        saveState();
+      }
+
+      state.activeSet = setChoice;
+      state.sessionIds = state.shuffle ? shuffleArray(ids) : ids;
+      state.currentIndex = 0;
+      state.examSubmitted = false;
+      state.showNavDrawer = false;
+      state.view = 'quiz';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      state.view = 'home';
+      state.showNavDrawer = false;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      saveState();
+      render();
+    }
+
+    function toggleShuffle() {
+      state.shuffle = !state.shuffle;
+      saveState();
+      render();
+    }
+
+    function resetAllProgress() {
+      state.answers = {};
+      saveState();
+      showToast('Đã đặt lại toàn bộ tiến độ ôn tập.', 'info');
+      render();
+    }
+
+    function selectOption(qId, key) {
+      const q = getQuestionById(qId);
+      const rec = getAnswerRecord(qId);
+
+      if (state.mode === 'exam' && !state.examSubmitted) {
+        rec.selected = key;
+        rec.status = null; // graded on submit
+        saveState();
+        render();
+        return;
+      }
+
+      if (state.mode === 'practice') {
+        rec.selected = key;
+        const isCorrect = (key === q.answer);
+        rec.status = isCorrect ? 'correct' : 'wrong';
+        rec.revealed = isCorrect;
+        saveState();
+        render();
+      }
+    }
+
+    function retryCurrentQuestion(qId) {
+      delete state.answers[qId];
+      saveState();
+      render();
+    }
+
+    function checkFillQuestion(qId) {
+      const q = getQuestionById(qId);
+      const rec = getAnswerRecord(qId);
+      const allCorrect = q.blanks.every((b, idx) => normalizeKorean(rec.blanks[idx]) === normalizeKorean(b.answer));
+      rec.status = allCorrect ? 'correct' : 'wrong';
+      rec.revealed = allCorrect;
+      saveState();
+      render();
+    }
+
+    function revealModelAnswer(qId) {
+      const rec = getAnswerRecord(qId);
+      rec.revealed = true;
+      saveState();
+      render();
+    }
+
+    function selfGradeQuestion(qId, isCorrect) {
+      const rec = getAnswerRecord(qId);
+      rec.revealed = true;
+      rec.status = isCorrect ? 'correct' : 'wrong';
+      saveState();
+      render();
+    }
+
+    function submitExam() {
+      state.sessionIds.forEach(id => {
+        const q = getQuestionById(id);
+        const rec = getAnswerRecord(id);
+        rec.revealed = true;
+        if (q.type === 'mc' || q.type === 'ox') {
+          rec.status = (rec.selected === q.answer) ? 'correct' : 'wrong';
+        } else if (q.type === 'fill') {
+          const allCorrect = q.blanks.every((b, idx) => normalizeKorean(rec.blanks[idx]) === normalizeKorean(b.answer));
+          rec.status = allCorrect ? 'correct' : 'wrong';
+        } else if (q.type === 'essay') {
+          if (!rec.status) {
+            rec.status = rec.essayText && rec.essayText.trim().length > 0 ? 'correct' : 'wrong';
+          }
+        }
+      });
+      state.examSubmitted = true;
+      state.view = 'result';
+      state.resultFilter = 'all';
+      saveState();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function finishPractice() {
+      state.view = 'result';
+      state.resultFilter = 'all';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpToQuestion(idx) {
+      if (idx >= 0 && idx < state.sessionIds.length) {
+        state.currentIndex = idx;
+        state.showNavDrawer = false;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================================================
+    // 4. RENDER VIEWS
+    // =========================================================================
+    function renderHome() {
+      const s1 = getSetStats(1);
+      const s2 = getSetStats(2);
+      const sAll = getSetStats('all');
+      const wrongCount = getWrongQuestionIds().length;
+
+      return `
+        <header class="bg-[#0f2447] text-white">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+            <div class="flex items-start gap-4">
+              <div class="w-1.5 self-stretch rounded-full bg-teal-400 shrink-0"></div>
+              <div>
+                <p class="text-teal-300 text-xs sm:text-sm font-semibold tracking-wider uppercase mb-1">Hancom Office 2010 · 39 Câu Tương Tác</p>
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">ÔN TẬP KỸ NĂNG TIN HỌC</h1>
+                <p class="kr-text text-slate-300 text-base sm:text-lg mt-1.5">한컴오피스 2010 복습 문제</p>
+              </div>
+            </div>
+
+            <!-- Overall Progress Strip -->
+            <div class="mt-7 bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-6 flex-wrap">
+                <div>
+                  <div class="text-xs text-slate-300">Tiến độ tổng</div>
+                  <div class="text-lg font-bold">${sAll.answered} / ${sAll.total} câu</div>
+                </div>
+                <div class="h-8 w-px bg-white/15 hidden sm:block"></div>
+                <div>
+                  <div class="text-xs text-emerald-300">Đúng</div>
+                  <div class="text-lg font-bold text-emerald-300">${sAll.correct}</div>
+                </div>
+                <div>
+                  <div class="text-xs text-rose-300">Chưa đúng</div>
+                  <div class="text-lg font-bold text-rose-300">${sAll.wrong}</div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                ${wrongCount > 0 ? `
+                  <button data-action="start-wrong" class="px-3.5 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-sm font-semibold transition flex items-center gap-1.5">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    Ôn lại ${wrongCount} câu sai
+                  </button>
+                ` : ''}
+                ${sAll.answered > 0 ? `
+                  <button data-action="reset-all" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 text-sm font-medium transition">
+                    Đặt lại
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 flex-1">
+          <!-- Mode & Options Bar -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+              <span class="text-sm font-semibold text-slate-700">Chế độ làm bài:</span>
+              <div class="inline-flex bg-slate-100 p-1 rounded-xl w-fit">
+                <button data-action="mode-practice" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition ${state.mode === 'practice' ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+                  Luyện tập (xem đáp án ngay)
+                </button>
+                <button data-action="mode-exam" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold transition ${state.mode === 'exam' ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
+                  Thi thử (chấm khi nộp)
+                </button>
+              </div>
+            </div>
+
+            <button data-action="toggle-shuffle" class="inline-flex items-center gap-2 text-sm font-medium px-3.5 py-2 rounded-xl border transition w-fit ${state.shuffle ? 'border-blue-500 bg-blue-50 text-blue-700' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}">
+              <i data-lucide="shuffle" class="w-4 h-4"></i>
+              <span>Xáo trộn câu hỏi: <strong>${state.shuffle ? 'Bật' : 'Tắt'}</strong></span>
+            </button>
+          </div>
+
+          <!-- 2 Main Set Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+            ${renderSetCard(1, 'BỘ 1', '복습 문제 1', '20 Trắc nghiệm · 5 Đúng/Sai · 2 Điền khuyết', s1, 'from-blue-600 to-blue-700')}
+            ${renderSetCard(2, 'BỘ 2', '복습 문제 2', '10 Trắc nghiệm · 2 Tự luận (kèm thang điểm)', s2, 'from-indigo-600 to-blue-700')}
+          </div>
+
+          <!-- Combined Full Practice Card -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
+                <i data-lucide="layers" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900">Làm gộp cả 2 bộ đề (39 câu)</h3>
+                <p class="text-sm text-slate-500">Tổng hợp toàn bộ câu hỏi của Bộ 1 và Bộ 2 trong một phiên ôn tập.</p>
+              </div>
+            </div>
+            <button data-action="start-all" class="px-5 py-2.5 rounded-xl bg-[#0f766e] hover:bg-teal-800 text-white font-semibold text-sm transition shrink-0 flex items-center justify-center gap-2">
+              <span>Bắt đầu 39 câu</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </main>
+      `;
+    }
+
+    function renderSetCard(setNum, title, krTitle, subtitle, stats, gradient) {
+      const pct = stats.total > 0 ? Math.round((stats.answered / stats.total) * 100) : 0;
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-gradient-to-r ${gradient} p-6 text-white">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-white/20 text-xs font-bold tracking-wide">${stats.total} CÂU HỎI</span>
+              ${stats.answered > 0 ? `<span class="text-xs font-semibold bg-black/20 px-2.5 py-1 rounded-lg">Đúng ${stats.correct}/${stats.answered}</span>` : ''}
+            </div>
+            <h2 class="text-2xl font-extrabold mt-3">${title}</h2>
+            <p class="kr-text text-blue-100 font-medium text-base mt-0.5">${krTitle}</p>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+            <div>
+              <p class="text-sm text-slate-600 font-medium">${subtitle}</p>
+              <div class="mt-4">
+                <div class="flex justify-between text-xs text-slate-500 mb-1.5">
+                  <span>Tiến độ hoàn thành</span>
+                  <span class="font-semibold text-slate-700">${stats.answered}/${stats.total} (${pct}%)</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div class="h-full bg-blue-600 rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <button data-action="start-set" data-set="${setNum}" class="flex-1 py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+                <span>${stats.answered > 0 && stats.answered < stats.total ? 'Tiếp tục làm' : 'Bắt đầu làm'}</span>
+                <i data-lucide="play" class="w-4 h-4"></i>
+              </button>
+              ${stats.answered > 0 ? `
+                <button data-action="restart-set" data-set="${setNum}" title="Làm lại từ đầu" class="py-2.5 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+                  Làm lại
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      const qId = state.sessionIds[state.currentIndex];
+      const q = getQuestionById(qId);
+      const rec = getAnswerRecord(qId);
+      const total = state.sessionIds.length;
+      const progressPct = Math.round(((state.currentIndex + 1) / total) * 100);
+
+      let answeredInSession = 0;
+      let correctInSession = 0;
+      state.sessionIds.forEach(id => {
+        const r = state.answers[id];
+        if (!r) return;
+        if (state.mode === 'exam' && !state.examSubmitted) {
+          const item = getQuestionById(id);
+          if (item.type === 'mc' || item.type === 'ox') { if (r.selected) answeredInSession++; }
+          else if (item.type === 'fill') { if (r.blanks && r.blanks.some(b => b.trim())) answeredInSession++; }
+          else if (item.type === 'essay') { if (r.essayText && r.essayText.trim()) answeredInSession++; }
+        } else {
+          if (r.status) answeredInSession++;
+          if (r.status === 'correct') correctInSession++;
+        }
+      });
+
+      const isLast = state.currentIndex === total - 1;
+      const showFeedback = (state.mode === 'practice' && rec.revealed) || state.examSubmitted;
+
+      return `
+        <!-- Top Sticky Header -->
+        <header class="bg-[#0f2447] text-white sticky top-0 z-30 shadow-md">
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <button data-action="go-home" class="p-1.5 -ml-1.5 rounded-lg hover:bg-white/10 transition text-slate-200" title="Trang chủ">
+                <i data-lucide="home" class="w-5 h-5"></i>
+              </button>
+              <div class="flex items-center gap-2 truncate">
+                <span class="font-extrabold text-sm sm:text-base tracking-wide">BỘ ${q.set}</span>
+                <span class="px-2 py-0.5 rounded-md bg-white/15 text-xs font-medium kr-text">${q.sectionLabel}</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 shrink-0">
+              ${state.mode === 'practice' ? `
+                <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold bg-emerald-500/20 text-emerald-200 px-2.5 py-1 rounded-lg">
+                  <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                  Đúng ${correctInSession}/${answeredInSession}
+                </span>
+              ` : `
+                <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold bg-blue-500/25 text-blue-100 px-2.5 py-1 rounded-lg">
+                  Đã làm ${answeredInSession}/${total}
+                </span>
+              `}
+              <button data-action="toggle-nav" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+                <span>${String(state.currentIndex + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}</span>
+                <i data-lucide="grid-2x2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+          <!-- Progress Bar -->
+          <div class="w-full h-1 bg-white/10">
+            <div class="h-full bg-teal-400 transition-all duration-300" style="width: ${progressPct}%"></div>
+          </div>
+        </header>
+
+        <!-- Question Navigator Drawer -->
+        ${state.showNavDrawer ? renderNavDrawer() : ''}
+
+        <!-- Main Question Area -->
+        <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1 flex flex-col justify-between gap-6">
+          <div class="animate-in space-y-5">
+            <!-- Question Card -->
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-7">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-blue-700 bg-blue-50 px-2.5 py-1 rounded-lg">
+                  ${TYPE_NAMES[q.type]} · Câu ${q.numLabel}
+                </span>
+                ${state.mode === 'exam' && !state.examSubmitted ? `
+                  <span class="text-xs text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg font-medium">Chế độ Thi thử</span>
+                ` : ''}
+              </div>
+              <h2 class="kr-text text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+                ${escapeHtml(q.question)}
+              </h2>
+            </div>
+
+            <!-- Interactive Body by Question Type -->
+            ${q.type === 'mc' || q.type === 'ox' ? renderChoiceBody(q, rec, showFeedback) : ''}
+            ${q.type === 'fill' ? renderFillBody(q, rec, showFeedback) : ''}
+            ${q.type === 'essay' ? renderEssayBody(q, rec, showFeedback) : ''}
+          </div>
+
+          <!-- Bottom Navigation Bar -->
+          <div class="pt-4 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <button data-action="go-home" class="px-3.5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-slate-800 text-sm font-semibold transition">
+                Trang chủ
+              </button>
+              <button data-action="prev-q" ${state.currentIndex === 0 ? 'disabled' : ''} class="px-3.5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 disabled:opacity-40 disabled:cursor-not-allowed text-slate-800 text-sm font-semibold transition flex items-center gap-1">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                Câu trước
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              ${state.mode === 'exam' && !state.examSubmitted ? `
+                <button data-action="submit-exam" class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold transition shadow-sm">
+                  Nộp bài (${answeredInSession}/${total})
+                </button>
+              ` : ''}
+
+              ${!isLast ? `
+                <button data-action="next-q" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition shadow-sm flex items-center gap-1">
+                  Câu tiếp theo
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              ` : `
+                <button data-action="${state.mode === 'exam' && !state.examSubmitted ? 'submit-exam' : 'finish-practice'}" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition shadow-sm flex items-center gap-1.5">
+                  <i data-lucide="award" class="w-4 h-4"></i>
+                  Xem kết quả
+                </button>
+              `}
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    function renderChoiceBody(q, rec, showFeedback) {
+      const gridClass = q.type === 'ox' ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1 sm:grid-cols-2';
+      const isWrongAttempt = state.mode === 'practice' && !showFeedback && rec.selected && rec.selected !== q.answer;
+      const isWrongRevealed = showFeedback && rec.selected && rec.selected !== q.answer;
+
+      return `
+        <div class="grid ${gridClass} gap-3.5">
+          ${q.options.map(opt => {
+            const isSelected = rec.selected === opt.key;
+            const isCorrectOpt = opt.key === q.answer;
+
+            let cardStyle = 'bg-white border-slate-200 text-slate-900';
+            let badgeStyle = 'bg-slate-100 text-slate-700';
+
+            if (showFeedback) {
+              if (isCorrectOpt) {
+                cardStyle = 'bg-emerald-50 border-emerald-600 text-emerald-900 ring-1 ring-emerald-600';
+                badgeStyle = 'bg-emerald-600 text-white';
+              } else if (isSelected && !isCorrectOpt) {
+                cardStyle = 'bg-rose-50 border-rose-500 text-rose-900';
+                badgeStyle = 'bg-rose-500 text-white';
+              } else {
+                cardStyle = 'bg-white border-slate-200 text-slate-400 opacity-75';
+                badgeStyle = 'bg-slate-100 text-slate-400';
+              }
+            } else if (isWrongAttempt && isSelected) {
+              cardStyle = 'bg-rose-50 border-rose-500 text-rose-900 animate-shake';
+              badgeStyle = 'bg-rose-500 text-white';
+            } else if (!isWrongAttempt && isSelected) {
+              cardStyle = 'bg-blue-50 border-blue-600 text-blue-950 ring-1 ring-blue-600';
+              badgeStyle = 'bg-blue-600 text-white';
+            }
+
+            return `
+              <button
+                data-action="select-option"
+                data-qid="${q.id}"
+                data-key="${opt.key}"
+                ${showFeedback && state.mode === 'practice' ? 'disabled' : ''}
+                class="option-card text-left w-full p-4 sm:p-5 rounded-2xl border-2 flex items-center gap-3.5 ${cardStyle}">
+                <span class="w-9 h-9 rounded-xl font-extrabold text-base flex items-center justify-center shrink-0 ${badgeStyle}">
+                  ${opt.key}
+                </span>
+                <span class="kr-text text-lg font-bold leading-snug flex-1">${escapeHtml(opt.text)}</span>
+                ${showFeedback && isCorrectOpt ? '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i>' : ''}
+                ${(showFeedback || isWrongAttempt) && isSelected && !isCorrectOpt ? '<i data-lucide="x-circle" class="w-5 h-5 text-rose-500 shrink-0"></i>' : ''}
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        ${isWrongAttempt ? `
+          <div class="rounded-2xl p-4 sm:p-5 border bg-rose-50/90 border-rose-200 animate-in flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="kr-text font-extrabold text-base sm:text-lg text-rose-800">
+                다시 생각해 보세요! Chưa chính xác.
+              </div>
+              <p class="mt-1 text-sm text-rose-900/80">
+                Hãy thử chọn lại đáp án khác, hoặc bấm nút bên cạnh nếu bạn muốn xem đáp án.
+              </p>
+            </div>
+            <button data-action="reveal-model" data-qid="${q.id}" class="px-4 py-2 rounded-xl bg-[#0f766e] hover:bg-teal-800 text-white text-sm font-bold transition shadow-sm flex items-center gap-1.5 shrink-0">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+              Xem đáp án / 정답 보기
+            </button>
+          </div>
+        ` : !showFeedback ? `
+          <p class="text-sm text-slate-500 px-1">Chọn đáp án đúng / <span class="kr-text">알맞은 답을 고르세요</span></p>
+        ` : `
+          <div class="rounded-2xl p-4 sm:p-5 border ${isWrongRevealed ? 'bg-rose-50/90 border-rose-200' : 'bg-emerald-50/90 border-emerald-200'} animate-in">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="kr-text font-extrabold text-base sm:text-lg ${isWrongRevealed ? 'text-rose-800' : 'text-emerald-800'}">
+                ${isWrongRevealed
+                  ? `Đáp án đúng: ${q.answer}. ${escapeHtml(q.options.find(o => o.key === q.answer).text)}`
+                  : `정답입니다! ${q.answer}. ${escapeHtml(q.options.find(o => o.key === q.answer).text)}`
+                }
+              </div>
+              ${state.mode === 'practice' ? `
+                <button data-action="retry-q" data-qid="${q.id}" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 transition">
+                  Làm lại câu này
+                </button>
+              ` : ''}
+            </div>
+            <p class="mt-2 text-sm sm:text-base ${isWrongRevealed ? 'text-rose-900/85' : 'text-emerald-900/85'} kr-text">
+              ${escapeHtml(q.explanation)}
+            </p>
+          </div>
+        `}
+      `;
+    }
+
+    function renderFillBody(q, rec, showFeedback) {
+      const isCheckedWrong = state.mode === 'practice' && !showFeedback && rec.status === 'wrong';
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${q.blanks.map((b, idx) => {
+              const val = rec.blanks[idx] || '';
+              const isRight = normalizeKorean(val) === normalizeKorean(b.answer);
+              let inputBorder = 'border-slate-300 focus:border-blue-500 focus:ring-blue-500/20';
+              if (showFeedback || isCheckedWrong) {
+                inputBorder = isRight
+                  ? 'border-emerald-500 bg-emerald-50/50 text-emerald-900'
+                  : 'border-rose-400 bg-rose-50/50 text-rose-900';
+              }
+              return `
+                <div>
+                  <label class="block text-sm font-bold text-slate-700 mb-1.5">Ô trống ${b.label}</label>
+                  <input
+                    type="text"
+                    data-fill-input="true"
+                    data-qid="${q.id}"
+                    data-idx="${idx}"
+                    value="${escapeHtml(val)}"
+                    placeholder="Nhập đáp án tiếng Hàn..."
+                    class="kr-text w-full px-4 py-3 rounded-xl border-2 text-base font-semibold outline-none focus:ring-4 transition ${inputBorder}"
+                  />
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            ${state.mode === 'practice' ? `
+              <button data-action="check-fill" data-qid="${q.id}" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition shadow-sm">
+                Kiểm tra / 정답 확인
+              </button>
+              <button data-action="reveal-model" data-qid="${q.id}" class="px-5 py-2.5 rounded-xl bg-[#0f766e] hover:bg-teal-800 text-white text-sm font-bold transition shadow-sm">
+                Hiện đáp án / 정답 보기
+              </button>
+            ` : `
+              <p class="text-xs text-slate-500">Hệ thống sẽ tự động chấm khi bạn bấm Nộp bài.</p>
+            `}
+          </div>
+        </div>
+
+        ${isCheckedWrong ? `
+          <div class="rounded-2xl p-4 sm:p-5 bg-rose-50/90 border border-rose-200 animate-in">
+            <div class="kr-text font-extrabold text-base text-rose-800">다시 생각해 보세요! Chưa chính xác.</div>
+            <p class="mt-1 text-sm text-rose-900/80">Bạn có thể sửa lại ô màu đỏ rồi bấm <strong>Kiểm tra</strong>, hoặc bấm <strong>Hiện đáp án</strong> nếu muốn xem đáp án.</p>
+          </div>
+        ` : ''}
+
+        ${showFeedback ? `
+          <div class="rounded-2xl p-5 bg-emerald-50 border-2 border-emerald-500 animate-in">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-1.5">ĐÁP ÁN / 모범 답안</div>
+            <div class="kr-text text-xl font-extrabold text-emerald-900">${escapeHtml(q.modelAnswer)}</div>
+            <p class="text-sm text-emerald-800 mt-2">${escapeHtml(q.explanation)}</p>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function renderEssayBody(q, rec, showFeedback) {
+      return `
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-2">Câu trả lời của bạn (tùy chọn ghi nháp trước khi xem đáp án):</label>
+            <textarea
+              rows="4"
+              data-essay-input="true"
+              data-qid="${q.id}"
+              placeholder="Suy nghĩ và viết câu trả lời trước khi xem đáp án mẫu..."
+              class="kr-text w-full p-4 rounded-xl border-2 border-slate-200 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/15 outline-none text-base transition resize-y"
+            >${escapeHtml(rec.essayText)}</textarea>
+          </div>
+
+          ${!showFeedback && state.mode === 'practice' ? `
+            <div class="flex items-center gap-3">
+              <button data-action="reveal-model" data-qid="${q.id}" class="px-5 py-2.5 rounded-xl bg-[#0f766e] hover:bg-teal-800 text-white text-sm font-bold transition shadow-sm flex items-center gap-2">
+                <i data-lucide="eye" class="w-4 h-4"></i>
+                Hiện đáp án / 정답 보기
+              </button>
+              <span class="text-xs text-slate-500">Suy nghĩ và trả lời trước khi xem đáp án.</span>
+            </div>
+          ` : ''}
+        </div>
+
+        ${showFeedback ? `
+          <div class="rounded-2xl p-5 sm:p-6 bg-emerald-50 border-2 border-emerald-500 animate-in space-y-4">
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 mb-1.5">ĐÁP ÁN / 모범 답안</div>
+              <div class="kr-text text-lg sm:text-xl font-bold text-emerald-950 leading-relaxed">${escapeHtml(q.modelAnswer)}</div>
+            </div>
+            <div class="text-sm text-emerald-900 bg-white/70 rounded-xl px-4 py-2.5 border border-emerald-200">
+              <strong>Thang điểm:</strong> ${escapeHtml(q.rubric)}
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <span class="text-xs font-semibold text-emerald-800 mr-1">Tự đánh giá câu này:</span>
+              <button data-action="self-grade" data-qid="${q.id}" data-result="correct" class="px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${rec.status === 'correct' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-white text-emerald-800 border border-emerald-300 hover:bg-emerald-100'}">
+                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                Đã nắm vững
+              </button>
+              <button data-action="self-grade" data-qid="${q.id}" data-result="wrong" class="px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${rec.status === 'wrong' ? 'bg-rose-600 text-white shadow-sm' : 'bg-white text-rose-700 border border-rose-300 hover:bg-rose-50'}">
+                <i data-lucide="bookmark" class="w-3.5 h-3.5"></i>
+                Cần ôn lại
+              </button>
+            </div>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function renderNavDrawer() {
+      return `
+        <div class="fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-[2px] flex justify-end" data-action="close-nav-backdrop">
+          <div class="w-full max-w-sm bg-white h-full shadow-2xl flex flex-col animate-in" onclick="event.stopPropagation()">
+            <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+              <h3 class="font-bold text-slate-900">Danh sách câu hỏi (${state.sessionIds.length})</h3>
+              <button data-action="toggle-nav" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500">
+                <i data-lucide="x" class="w-5 h-5"></i>
+              </button>
+            </div>
+            <div class="p-5 overflow-y-auto custom-scroll flex-1">
+              <div class="grid grid-cols-5 gap-2.5">
+                ${state.sessionIds.map((id, idx) => {
+                  const r = state.answers[id];
+                  const isCurrent = idx === state.currentIndex;
+                  let cls = 'bg-slate-100 text-slate-700 hover:bg-slate-200';
+                  if (state.mode === 'exam' && !state.examSubmitted) {
+                    const q = getQuestionById(id);
+                    const hasAns = r && ((q.type === 'mc' || q.type === 'ox') ? !!r.selected : q.type === 'fill' ? r.blanks.some(b => b.trim()) : !!r.essayText.trim());
+                    if (hasAns) cls = 'bg-blue-100 text-blue-800 border border-blue-300';
+                  } else if (r && r.status === 'correct') {
+                    cls = 'bg-emerald-100 text-emerald-800 border border-emerald-300';
+                  } else if (r && r.status === 'wrong') {
+                    cls = 'bg-rose-100 text-rose-800 border border-rose-300';
+                  }
+                  if (isCurrent) cls += ' ring-2 ring-blue-600 ring-offset-1 font-extrabold';
+                  return `
+                    <button data-action="jump-q" data-idx="${idx}" class="h-11 rounded-xl text-sm font-bold transition ${cls}">
+                      ${idx + 1}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-3 text-xs text-slate-500">
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-200 inline-block"></span> Đúng</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-200 inline-block"></span> Sai / Ôn lại</span>
+                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> Chưa làm</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderResult() {
+      const total = state.sessionIds.length;
+      let correct = 0, wrong = 0, unanswered = 0;
+      state.sessionIds.forEach(id => {
+        const r = state.answers[id];
+        if (r && r.status === 'correct') correct++;
+        else if (r && r.status === 'wrong') wrong++;
+        else unanswered++;
+      });
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      const filteredIds = state.sessionIds.filter(id => {
+        const r = state.answers[id];
+        if (state.resultFilter === 'correct') return r && r.status === 'correct';
+        if (state.resultFilter === 'wrong') return !r || r.status !== 'correct';
+        return true;
+      });
+
+      const titleText = state.activeSet === 1 ? 'BỘ 1 (복습 문제 1)'
+        : state.activeSet === 2 ? 'BỘ 2 (복습 문제 2)'
+        : state.activeSet === 'wrong' ? 'Ôn lại câu làm sai'
+        : 'Cả 2 bộ đề (39 câu)';
+
+      return `
+        <header class="bg-[#0f2447] text-white">
+          <div class="max-w-4xl mx-auto px-4 sm:px-6 py-7 flex items-center justify-between">
+            <div>
+              <p class="text-teal-300 text-xs font-bold uppercase tracking-wider">Tổng kết phiên ôn tập</p>
+              <h1 class="text-2xl font-extrabold mt-1">${titleText}</h1>
+            </div>
+            <button data-action="go-home" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-semibold transition">
+              Về trang chủ
+            </button>
+          </div>
+        </header>
+
+        <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-7 space-y-6 flex-1">
+          <!-- Score Summary Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-5">
+              <div class="w-24 h-24 rounded-full flex flex-col items-center justify-center border-8 ${pct >= 80 ? 'border-emerald-500 text-emerald-700' : pct >= 50 ? 'border-blue-500 text-blue-700' : 'border-rose-500 text-rose-700'}">
+                <span class="text-2xl font-extrabold">${pct}%</span>
+              </div>
+              <div>
+                <h2 class="text-xl font-extrabold text-slate-900">
+                  ${pct >= 90 ? 'Xuất sắc! Rất vững kiến thức!' : pct >= 70 ? 'Làm tốt lắm!' : 'Cần ôn thêm một chút nhé!'}
+                </h2>
+                <div class="flex flex-wrap gap-4 mt-2 text-sm font-semibold">
+                  <span class="text-emerald-600">Đúng: ${correct}</span>
+                  <span class="text-rose-600">Sai / Cần ôn: ${wrong}</span>
+                  ${unanswered > 0 ? `<span class="text-slate-500">Chưa làm: ${unanswered}</span>` : ''}
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2.5">
+              ${wrong > 0 ? `
+                <button data-action="start-wrong" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition">
+                  Ôn lại ${wrong} câu sai
+                </button>
+              ` : ''}
+              <button data-action="restart-current" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold transition">
+                Làm lại bộ này
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="flex items-center justify-between flex-wrap gap-3">
+            <h3 class="font-bold text-slate-800 text-lg">Chi tiết từng câu</h3>
+            <div class="inline-flex bg-slate-200/70 p-1 rounded-xl text-xs sm:text-sm font-semibold">
+              <button data-action="filter-res" data-filter="all" class="px-3 py-1.5 rounded-lg transition ${state.resultFilter === 'all' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'}">Tất cả (${total})</button>
+              <button data-action="filter-res" data-filter="wrong" class="px-3 py-1.5 rounded-lg transition ${state.resultFilter === 'wrong' ? 'bg-white text-rose-700 shadow-sm' : 'text-slate-600'}">Sai / Chưa làm (${wrong + unanswered})</button>
+              <button data-action="filter-res" data-filter="correct" class="px-3 py-1.5 rounded-lg transition ${state.resultFilter === 'correct' ? 'bg-white text-emerald-700 shadow-sm' : 'text-slate-600'}">Đúng (${correct})</button>
+            </div>
+          </div>
+
+          <!-- Review List -->
+          <div class="space-y-3.5">
+            ${filteredIds.length === 0 ? `
+              <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500 text-sm">
+                Không có câu hỏi nào trong mục này.
+              </div>
+            ` : filteredIds.map((id, i) => {
+              const q = getQuestionById(id);
+              const r = state.answers[id] || {};
+              const isOk = r.status === 'correct';
+              const correctDisplay = (q.type === 'mc' || q.type === 'ox')
+                ? `${q.answer}. ${q.options.find(o => o.key === q.answer).text}`
+                : q.modelAnswer;
+              const userDisplay = (q.type === 'mc' || q.type === 'ox')
+                ? (r.selected ? `${r.selected}. ${q.options.find(o => o.key === r.selected).text}` : 'Chưa chọn')
+                : q.type === 'fill'
+                  ? (r.blanks && r.blanks.some(b => b.trim()) ? q.blanks.map((b, idx) => `${b.label} ${r.blanks[idx] || '—'}`).join(', ') : 'Chưa điền')
+                  : (r.essayText && r.essayText.trim() ? r.essayText : 'Chưa nhập');
+
+              return `
+                <div class="bg-white rounded-2xl border ${isOk ? 'border-emerald-200' : 'border-rose-200'} p-5 shadow-sm">
+                  <div class="flex items-start justify-between gap-3">
+                    <div class="space-y-1">
+                      <span class="text-xs font-bold px-2 py-0.5 rounded-md ${isOk ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+                        BỘ ${q.set} · ${q.sectionLabel} · ${isOk ? 'Đúng' : 'Cần ôn lại'}
+                      </span>
+                      <p class="kr-text font-bold text-slate-900 text-base pt-1">${escapeHtml(q.question)}</p>
+                    </div>
+                  </div>
+                  <div class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm">
+                    <div>
+                      <span class="text-slate-500 text-xs font-semibold block">Bạn chọn / trả lời:</span>
+                      <span class="kr-text font-semibold ${isOk ? 'text-emerald-700' : 'text-rose-700'}">${escapeHtml(userDisplay)}</span>
+                    </div>
+                    <div>
+                      <span class="text-slate-500 text-xs font-semibold block">Đáp án chuẩn:</span>
+                      <span class="kr-text font-bold text-emerald-800">${escapeHtml(correctDisplay)}</span>
+                    </div>
+                  </div>
+                  ${q.explanation || q.rubric ? `
+                    <p class="mt-2.5 text-xs sm:text-sm text-slate-600 bg-slate-50 rounded-xl px-3.5 py-2 kr-text">
+                      ${escapeHtml(q.explanation || q.rubric)}
+                    </p>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </main>
+      `;
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      if (state.view === 'home') app.innerHTML = renderHome();
+      else if (state.view === 'quiz') app.innerHTML = renderQuiz();
+      else if (state.view === 'result') app.innerHTML = renderResult();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // 5. EVENT DELEGATION & KEYBOARD SHORTCUTS
+    // =========================================================================
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+
+      if (action === 'mode-practice') setMode('practice');
+      else if (action === 'mode-exam') setMode('exam');
+      else if (action === 'toggle-shuffle') toggleShuffle();
+      else if (action === 'reset-all') resetAllProgress();
+      else if (action === 'start-set') startSession(Number(btn.dataset.set), false);
+      else if (action === 'restart-set') startSession(Number(btn.dataset.set), true);
+      else if (action === 'start-all') startSession('all', false);
+      else if (action === 'start-wrong') startSession('wrong', false);
+      else if (action === 'restart-current') startSession(state.activeSet, true);
+      else if (action === 'go-home') goHome();
+      else if (action === 'toggle-nav') { state.showNavDrawer = !state.showNavDrawer; render(); }
+      else if (action === 'close-nav-backdrop') { state.showNavDrawer = false; render(); }
+      else if (action === 'jump-q') jumpToQuestion(Number(btn.dataset.idx));
+      else if (action === 'prev-q') jumpToQuestion(state.currentIndex - 1);
+      else if (action === 'next-q') jumpToQuestion(state.currentIndex + 1);
+      else if (action === 'select-option') selectOption(btn.dataset.qid, btn.dataset.key);
+      else if (action === 'retry-q') retryCurrentQuestion(btn.dataset.qid);
+      else if (action === 'check-fill') checkFillQuestion(btn.dataset.qid);
+      else if (action === 'reveal-model') revealModelAnswer(btn.dataset.qid);
+      else if (action === 'self-grade') selfGradeQuestion(btn.dataset.qid, btn.dataset.result === 'correct');
+      else if (action === 'submit-exam') submitExam();
+      else if (action === 'finish-practice') finishPractice();
+      else if (action === 'filter-res') { state.resultFilter = btn.dataset.filter; render(); }
+    });
+
+    document.addEventListener('input', (e) => {
+      const target = e.target;
+      if (target.dataset.fillInput === 'true') {
+        const rec = getAnswerRecord(target.dataset.qid);
+        rec.blanks[Number(target.dataset.idx)] = target.value;
+        saveState();
+      } else if (target.dataset.essayInput === 'true') {
+        const rec = getAnswerRecord(target.dataset.qid);
+        rec.essayText = target.value;
+        saveState();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (state.view !== 'quiz') return;
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea') return;
+
+      if (e.key === 'ArrowRight') {
+        if (state.currentIndex < state.sessionIds.length - 1) jumpToQuestion(state.currentIndex + 1);
+      } else if (e.key === 'ArrowLeft') {
+        if (state.currentIndex > 0) jumpToQuestion(state.currentIndex - 1);
+      } else {
+        const q = getQuestionById(state.sessionIds[state.currentIndex]);
+        if (!q) return;
+        const rec = getAnswerRecord(q.id);
+        if (state.mode === 'practice' && rec.revealed) return;
+        const upper = e.key.toUpperCase();
+        if (q.type === 'mc' && ['A', 'B', 'C', 'D'].includes(upper)) {
+          selectOption(q.id, upper);
+        } else if (q.type === 'ox' && ['O', 'X'].includes(upper)) {
+          selectOption(q.id, upper);
+        }
+      }
+    });
+
+    // Init
+    loadSavedState();
+    render();
+  </script>
+</body>
+</html>
