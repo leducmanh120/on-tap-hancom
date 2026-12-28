@@ -488,7 +488,7 @@
       ${state.showNavDrawer ? renderNavDrawer() : ""}
 
       <main class="quiz-main">
-        <div class="container container--quiz quiz-stack fade-in">
+        <div class="container container--quiz quiz-stack">
           <section class="question-card">
             <div class="question-card__meta">
               <span class="badge badge--accent">${TYPE_NAMES[q.type]} · Câu ${q.numLabel}</span>
@@ -563,7 +563,7 @@
               else if (isSelected) cls += " is-wrong";
               else cls += " is-muted";
             } else if (isWrongAttempt && isSelected) {
-              cls += " is-wrong shake";
+              cls += " is-wrong";
             } else if (!isWrongAttempt && isSelected) {
               cls += " is-selected";
             }
