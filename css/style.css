@@ -51,6 +51,29 @@ textarea:focus-visible {
   word-break: keep-all;
 }
 
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes softPop {
+  0% {
+    transform: scale(0.985);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.16s ease-out;
+}
+
 /* LAYOUT SHELL */
 .app-shell {
   min-height: 100vh;
@@ -69,7 +92,7 @@ textarea:focus-visible {
   max-width: var(--quiz-max);
 }
 
-/* TOP BAR (FLAT HAIRLINE) */
+/* Top bar */
 .topbar {
   position: sticky;
   top: 0;
@@ -143,7 +166,7 @@ textarea:focus-visible {
   transition: width 0.25s ease;
 }
 
-/* BUTTONS (4 DẠNG CHUẨN: primary, secondary, ghost, danger/teal) */
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -523,7 +546,7 @@ textarea:focus-visible {
   color: var(--text-secondary);
 }
 
-/* QUIZ VIEW (FOCUS WORKSPACE) */
+/* Quiz view */
 .quiz-main {
   flex: 1;
   display: flex;
@@ -582,12 +605,23 @@ textarea:focus-visible {
   border-radius: var(--radius-md);
   transition:
     border-color 0.15s ease,
-    background-color 0.15s ease;
+    background-color 0.15s ease,
+    transform 0.1s ease;
 }
 
 .option-btn:not(:disabled):hover {
   border-color: var(--accent);
   background: var(--accent-soft);
+}
+
+.option-btn:not(:disabled):active {
+  transform: scale(0.985);
+}
+
+.option-btn.is-correct,
+.option-btn.is-wrong,
+.option-btn.is-selected {
+  animation: softPop 0.14s ease-out;
 }
 
 .option-btn__key {
@@ -799,7 +833,7 @@ textarea:focus-visible {
   gap: 8px;
 }
 
-/* OVERLAY DRAWER (LỚP NỔI */
+/* Overlay drawer */
 .drawer-backdrop {
   position: fixed;
   inset: 0;
@@ -1056,7 +1090,7 @@ textarea:focus-visible {
   background: var(--warning);
 }
 
-/* RESPONSIVE (NGƯỠNG KIỂM 375px) */
+/* Responsive */
 @media (max-width: 720px) {
   .container {
     padding: 0 14px;
